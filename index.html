@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+
+<link rel="canonical"
+href="https://dipanmondal.github.io/">
+
+<meta name="robots"
+content="index, follow">
+
+<meta
+name="description"
+content="16-year-old frontend developer from West Bengal building responsive modern websites using HTML, CSS and JavaScript.">
+
+<meta
+name="keywords"
+content="Frontend Developer, HTML, CSS, JavaScript, Portfolio">
+
+<meta
+name="author"
+content="Dipan Mondal">
+
+<meta
+name="theme-color"
+content="#2563eb">
+
+<meta
+name="color-scheme"
+content="light">
+
+<!-- OPEN GRAPH -->
+
+<meta
+property="og:site_name"
+content="Dipan Mondal Portfolio">
+
+<meta
+property="og:url"
+content="https://dipanmondal.github.io/">
+
+<meta
+property="og:title"
+content="Dipan Mondal Portfolio">
+
+<meta
+property="og:description"
+content="Frontend Developer Portfolio Website">
+
+<meta
+property="og:type"
+content="website">
+
+<meta
+property="og:image"
+content="https://dipanmondal.github.io/preview.png">
+
+<!-- TWITTER -->
+
+<meta
+name="twitter:card"
+content="summary_large_image">
+
+<meta
+name="twitter:title"
+content="Dipan Mondal Portfolio">
+
+<meta
+name="twitter:description"
+content="Frontend Developer Portfolio Website">
+
+<meta
+name="twitter:image"
+content="https://dipanmondal.github.io/preview.png">
+
+<!-- FAVICON -->
+
+<link
+rel="icon"
+type="image/png"
+href="favicon.png">
+
+<title>
+Dipan Mondal | Frontend Developer
+</title>
+
+<!-- GOOGLE FONT -->
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* =========================================================
+ROOT
+========================================================= */
+
+:root{
+
+--bg:#f8fafc;
+--white:#ffffff;
+
+--dark:#0f172a;
+--dark-2:#1e293b;
+
+--primary:#2563eb;
+--primary-light:#3b82f6;
+
+--text:#334155;
+--text-light:#64748b;
+
+--border:#e2e8f0;
+
+--shadow-sm:0 4px 10px rgba(15,23,42,0.05);
+--shadow-md:0 10px 30px rgba(15,23,42,0.08);
+--shadow-lg:0 18px 40px rgba(37,99,235,0.15);
+
+--radius-sm:12px;
+--radius-md:18px;
+--radius-lg:28px;
+
+--transition:0.35s ease;
+
+}
+
+/* =========================================================
+RESET
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+line-height:1.7;
+}
+
+/* =========================================================
+GLOBAL
+========================================================= */
+
+img{
+width:100%;
+display:block;
+height:auto;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button{
+border:none;
+outline:none;
+cursor:pointer;
+font-family:inherit;
+background:none;
+}
+
+section{
+padding:100px 8%;
+}
+
+.container{
+width:min(1200px,100%);
+margin:auto;
+}
+
+::selection{
+background:var(--primary);
+color:white;
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#e2e8f0;
+}
+
+::-webkit-scrollbar-thumb{
+background:#94a3b8;
+border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#64748b;
+}
+/* =========================================================
+ANIMATION
+========================================================= */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(25px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+@keyframes floating{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-14px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:
+opacity 0.8s ease,
+transform 0.8s ease;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+  /* =========================================================
+NAVBAR
+========================================================= */
+
+nav{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+
+z-index:1000;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:10px 8%;
+
+background:rgba(255,255,255,0.85);
+
+backdrop-filter:blur(14px);
+
+border-bottom:1px solid rgba(226,232,240,0.8);
+
+}
+
+.logo{
+font-size:1.4rem;
+font-weight:800;
+color:var(--dark);
+}
+
+nav ul{
+
+display:flex;
+gap:28px;
+
+list-style:none;
+
+z-index:1001;
+
+opacity:1;
+visibility:visible;
+
+transition:
+opacity 0.3s ease,
+transform 0.3s ease;
+
+}
+
+nav ul.show{
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+}
+
+nav ul li a{
+
+position:relative;
+
+font-size:15px;
+font-weight:600;
+
+transition:
+color var(--transition);
+
+}
+
+nav ul li a::after{
+
+content:"";
+
+position:absolute;
+left:0;
+bottom:-6px;
+
+width:0;
+height:2px;
+
+background:var(--primary);
+
+transition:
+width var(--transition);
+
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+color:var(--primary);
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after{
+width:100%;
+}
+
+.menu-btn{
+display:none;
+font-size:1.8rem;
+cursor:pointer;
+}
+  /* =========================================================
+HERO
+========================================================= */
+
+.intro{
+
+position:relative;
+
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:60px 20px;
+
+background:
+linear-gradient(
+rgba(15,23,42,0.72),
+rgba(15,23,42,0.72)
+),
+url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+}
+
+.intro h1{
+
+font-size:clamp(2.8rem,7vw,5.5rem);
+
+color:var(--white);
+
+font-weight:800;
+
+margin-bottom:18px;
+
+animation:
+fadeUp 1s ease,
+floating 4s ease-in-out infinite;
+
+}
+
+.intro p{
+
+max-width:700px;
+
+color:#dbeafe;
+
+font-size:1.1rem;
+
+margin-bottom:20px;
+
+animation:fadeUp 1.2s ease;
+
+}
+
+.typing{
+
+min-height:30px;
+
+font-size:1.1rem;
+font-weight:600;
+
+color:#93c5fd;
+
+animation:fadeIn 1.4s ease;
+
+}
+
+.hero-btn{
+
+display:inline-flex;
+justify-content:center;
+align-items:center;
+
+padding:14px 32px;
+
+margin-top:30px;
+
+border-radius:16px;
+
+font-weight:700;
+
+background:var(--white);
+color:var(--dark);
+
+transition:
+transform var(--transition),
+background var(--transition),
+color var(--transition),
+box-shadow var(--transition);
+
+box-shadow:var(--shadow-sm);
+
+}
+
+.hero-btn:hover{
+
+transform:translateY(-6px);
+
+background:var(--primary);
+color:var(--white);
+
+box-shadow:var(--shadow-lg);
+
+}
+  /* =========================================================
+SKILLS
+========================================================= */
+
+.skills{
+
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+
+padding:70px 20px;
+
+background:var(--white);
+
+}
+
+.box{
+
+padding:16px 26px;
+
+background:#f1f5f9;
+
+border-radius:16px;
+
+font-weight:600;
+
+transition:
+transform var(--transition),
+background var(--transition),
+color var(--transition),
+box-shadow var(--transition);
+
+}
+
+.box:hover{
+
+background:var(--dark);
+
+color:var(--white);
+
+transform:translateY(-5px);
+
+box-shadow:var(--shadow-md);
+
+}
+  /* =========================================================
+ABOUT
+========================================================= */
+
+#about{
+
+background:
+linear-gradient(
+135deg,
+#eff6ff 0%,
+#ffffff 50%,
+#f8fafc 100%
+);
+
+}
+
+.about-title{
+
+text-align:center;
+
+font-size:clamp(2.5rem,5vw,4rem);
+
+margin-bottom:18px;
+
+color:var(--dark);
+
+}
+
+.about-subtitle{
+
+text-align:center;
+
+max-width:700px;
+
+margin:auto auto 65px;
+
+color:var(--text-light);
+
+}
+
+.about-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+gap:30px;
+
+}
+
+.about-card{
+
+padding:38px 30px;
+
+border-radius:28px;
+
+background:rgba(255,255,255,0.8);
+
+backdrop-filter:blur(10px);
+
+box-shadow:var(--shadow-sm);
+
+transition:
+transform var(--transition),
+box-shadow var(--transition);
+
+}
+
+.about-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:var(--shadow-lg);
+
+}
+
+.about-icon{
+
+width:78px;
+height:78px;
+
+margin:auto auto 24px;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+border-radius:22px;
+
+font-size:35px;
+
+background:
+linear-gradient(
+135deg,
+var(--primary),
+var(--primary-light)
+);
+
+color:var(--white);
+
+}
+
+.about-card h3{
+
+text-align:center;
+
+margin-bottom:15px;
+
+font-size:1.6rem;
+
+color:var(--dark);
+
+}
+
+.about-card p{
+
+text-align:center;
+
+color:var(--text-light);
+
+}
+
+.skill-tags{
+
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+
+margin-top:24px;
+
+}
+
+.skill-tags span{
+
+padding:8px 14px;
+
+border-radius:50px;
+
+background:rgba(37,99,235,0.08);
+
+color:var(--primary);
+
+font-size:13px;
+font-weight:600;
+
+}
+  /* =========================================================
+PROJECTS
+========================================================= */
+
+#projects{
+background:var(--white);
+text-align:center;
+}
+
+#projects h2{
+
+font-size:clamp(2.5rem,5vw,4rem);
+
+margin-bottom:12px;
+
+color:var(--dark);
+
+line-height:1.2;
+
+}
+
+.section-subtitle{
+
+margin-bottom:60px;
+
+color:var(--text-light);
+
+line-height:1.7;
+
+}
+
+.project-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+gap:28px;
+
+align-items:stretch;
+
+}
+
+.project-card{
+
+overflow:hidden;
+
+border-radius:28px;
+
+background:var(--white);
+
+border:1px solid var(--border);
+
+transition:
+transform var(--transition),
+box-shadow var(--transition),
+border-color var(--transition);
+
+box-shadow:var(--shadow-sm);
+
+will-change:transform;
+
+}
+
+.project-card:hover{
+
+transform:translateY(-10px);
+
+border-color:var(--primary);
+
+box-shadow:var(--shadow-lg);
+
+}
+
+.project-img{
+overflow:hidden;
+}
+
+.project-img img{
+
+width:100%;
+
+height:220px;
+
+object-fit:cover;
+
+transition:transform 0.5s ease;
+
+}
+
+.project-card:hover img{
+transform:scale(1.08);
+}
+
+.project-content{
+
+padding:28px;
+
+text-align:left;
+
+}
+
+.project-content h3{
+
+margin-bottom:12px;
+
+font-size:1.4rem;
+
+color:var(--dark);
+
+line-height:1.3;
+
+}
+
+.project-content p{
+
+margin-bottom:20px;
+
+color:var(--text-light);
+
+line-height:1.7;
+
+}
+
+.tech-tags{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+margin-bottom:24px;
+
+}
+
+.tech-tags span{
+
+padding:7px 12px;
+
+border-radius:10px;
+
+background:#f1f5f9;
+
+font-size:12px;
+
+font-weight:600;
+
+color:var(--dark);
+
+}
+
+.project-btns{
+
+display:flex;
+
+gap:12px;
+
+}
+
+.project-btn{
+
+flex:1;
+
+padding:12px;
+
+border-radius:14px;
+
+font-weight:600;
+
+text-align:center;
+
+transition:
+background var(--transition),
+color var(--transition),
+border-color var(--transition),
+transform var(--transition);
+
+}
+
+.btn-demo{
+
+background:var(--dark);
+
+color:var(--white);
+
+}
+
+.btn-demo:hover{
+
+background:var(--primary);
+
+}
+
+.btn-code{
+
+background:#f8fafc;
+
+border:1px solid var(--border);
+
+}
+
+.btn-code:hover{
+
+background:#eef2ff;
+
+border-color:#c7d2fe;
+
+}
+  /* =========================================================
+CONTACT
+========================================================= */
+
+.contact-form{
+
+max-width:700px;
+
+margin:auto;
+
+display:flex;
+flex-direction:column;
+gap:20px;
+
+padding:40px;
+
+background:var(--white);
+
+border-radius:28px;
+
+box-shadow:var(--shadow-md);
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+width:100%;
+
+padding:16px 18px;
+
+border:1px solid var(--border);
+
+border-radius:16px;
+
+font-size:16px;
+
+font-family:inherit;
+
+outline:none;
+
+transition:
+border-color var(--transition),
+box-shadow var(--transition);
+
+}
+
+.contact-form textarea{
+resize:vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+
+border-color:var(--primary);
+
+box-shadow:0 0 0 4px rgba(37,99,235,0.1);
+
+}
+
+.contact-form button{
+
+padding:16px;
+
+border:none;
+
+border-radius:16px;
+
+font-size:16px;
+
+font-weight:700;
+
+background:
+linear-gradient(
+135deg,
+var(--primary),
+var(--primary-light)
+);
+
+color:var(--white);
+
+cursor:pointer;
+
+transition:
+transform var(--transition),
+box-shadow var(--transition);
+
+}
+
+.contact-form button:hover{
+
+transform:translateY(-5px);
+
+box-shadow:var(--shadow-lg);
+
+}
+  
+  @media(max-width:768px){
+
+.contact-form{
+padding:25px;
+}
+
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+footer{
+
+padding:26px;
+
+background:var(--dark);
+
+color:#94a3b8;
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+/* =========================================================
+FOCUS
+========================================================= */
+
+button:focus-visible,
+a:focus-visible{
+
+outline:2px solid var(--primary);
+
+outline-offset:3px;
+
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+section{
+padding:80px 20px;
+}
+
+nav{
+padding:16px 20px;
+}
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+
+position:absolute;
+
+top:70px;
+right:20px;
+
+width:220px;
+
+padding:20px;
+
+background:var(--white);
+
+border-radius:18px;
+
+box-shadow:var(--shadow-lg);
+
+flex-direction:column;
+
+display:none;
+
+opacity:0;
+visibility:hidden;
+transform:translateY(-10px);
+
+}
+
+nav ul.show{
+
+display:flex;
+
+opacity:1;
+visibility:visible;
+transform:translateY(0);
+
+}
+
+.intro{
+min-height:90vh;
+}
+
+.intro h1{
+font-size:2.8rem;
+}
+
+.project-btns{
+flex-direction:column;
+}
+
+}
+  </style>
+
+</head>
+<body>
+  
+ <!-- HEADER -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+DIPAN.DEV
+</div>
+
+<button
+class="menu-btn"
+id="menu-btn"
+aria-label="Open Navigation Menu"
+aria-expanded="false">
+
+☰
+
+</button>
+
+<ul id="nav-links">
+
+<li>
+<a href="#home" class="active">
+Home
+</a>
+</li>
+
+<li>
+<a href="#about">
+About
+</a>
+</li>
+
+<li>
+<a href="#projects">
+Projects
+</a>
+</li>
+
+<li>
+<a href="#contact">
+Contact
+</a>
+</li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section id="home" class="intro">
+
+<h1>
+Hello, I'm Dipan Mondal
+</h1>
+
+<p>
+16-Year-Old Frontend Developer
+from West Bengal building
+modern responsive websites
+</p>
+
+<div
+class="typing"
+id="typing-text"
+aria-live="polite"></div>
+
+<a href="#about" class="hero-btn">
+About Me
+</a>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills">
+
+<a
+href="https://developer.mozilla.org/en-US/docs/Web/HTML"
+target="_blank"
+rel="noopener noreferrer"
+class="box">
+
+HTML
+
+</a>
+
+<a
+href="https://developer.mozilla.org/en-US/docs/Web/CSS"
+target="_blank"
+rel="noopener noreferrer"
+class="box">
+
+CSS
+
+</a>
+
+<a
+href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+target="_blank"
+rel="noopener noreferrer"
+class="box">
+
+JavaScript
+
+</a>
+
+<a
+href="https://www.python.org/"
+target="_blank"
+rel="noopener noreferrer"
+class="box">
+
+Python
+
+</a>
+
+<a href="#projects" class="box">
+Responsive UI
+</a>
+
+<a href="#projects" class="box">
+Frontend Dev
+</a>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="about-title">
+About Me
+</h2>
+
+<p class="about-subtitle">
+
+Web Developer in Progress |
+Class 10 Student |
+Phulia, Nadia, West Bengal
+
+</p>
+
+<div class="about-grid">
+
+<article class="about-card">
+
+<div class="about-icon">
+👨‍💻
+</div>
+
+<h3>
+Who I Am
+</h3>
+
+<p>
+
+I’m Dipan, a passionate frontend
+developer learning web development
+and building modern responsive
+websites using HTML, CSS,
+JavaScript, and Python.
+
+</p>
+
+</article>
+
+<article class="about-card">
+
+<div class="about-icon">
+🚀
+</div>
+
+<h3>
+What I Do
+</h3>
+
+<p>
+
+I create clean, responsive,
+and modern user interfaces
+with smooth animations
+and mobile-friendly layouts.
+
+</p>
+
+<div class="skill-tags">
+
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+<span>Python</span>
+<span>UI/UX</span>
+
+</div>
+
+</article>
+
+<article class="about-card">
+
+<div class="about-icon">
+🎯
+</div>
+
+<h3>
+Goals
+</h3>
+
+<p>
+
+My goal is to become
+a professional full-stack
+developer and freelance
+globally in the future.
+
+</p>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<h2>
+My Projects
+</h2>
+
+<p class="section-subtitle">
+Some projects I built while learning web development
+</p>
+
+<div class="project-container">
+
+<!-- PROJECT 1 -->
+
+<article class="project-card hidden">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1000&auto=format&fit=crop"
+alt="Personal Portfolio Website"
+loading="lazy">
+
+</div>
+
+<div class="project-content">
+
+<h3>
+Personal Portfolio
+</h3>
+
+<p>
+Modern responsive portfolio website
+built using HTML, CSS and JavaScript.
+</p>
+
+<div class="tech-tags">
+
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+
+</div>
+
+<div class="project-btns">
+
+<a
+href="https://dipanmondal.github.io/"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-demo">
+
+Live Demo
+
+</a>
+
+<a
+href="https://github.com/dipanmondal/dipanmondal.github.io"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-code">
+
+Source Code
+
+</a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- PROJECT 2 -->
+
+<article class="project-card hidden">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&w=1000&auto=format&fit=crop"
+alt="Todo App"
+loading="lazy">
+
+</div>
+
+<div class="project-content">
+
+<h3>
+Todo App
+</h3>
+
+<p>
+Task management app with local storage
+support and responsive UI design.
+</p>
+
+<div class="tech-tags">
+
+<span>JavaScript</span>
+<span>DOM</span>
+<span>LocalStorage</span>
+
+</div>
+
+<div class="project-btns">
+
+<a
+href="https://dipanmondal.github.io/todo-app/"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-demo">
+
+Live Demo
+
+</a>
+
+<a
+href="https://github.com/dipanmondal/todo-app"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-code">
+
+Source Code
+
+</a>
+
+</div>
+
+</div>
+
+</article>
+
+<!-- PROJECT 3 -->
+
+<article class="project-card hidden">
+
+<div class="project-img">
+
+<img
+src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1000&auto=format&fit=crop"
+alt="JavaScript Calculator"
+loading="lazy">
+
+</div>
+
+<div class="project-content">
+
+<h3>
+JS Calculator
+</h3>
+
+<p>
+Interactive calculator built with
+HTML, CSS and JavaScript.
+</p>
+
+<div class="tech-tags">
+
+<span>HTML</span>
+<span>CSS</span>
+<span>JavaScript</span>
+
+</div>
+
+<div class="project-btns">
+
+<a
+href="https://dipanmondal.github.io/calculator/"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-demo">
+
+Live Demo
+
+</a>
+
+<a
+href="https://github.com/dipanmondal/calculator"
+target="_blank"
+rel="noopener noreferrer"
+class="project-btn btn-code">
+
+Source Code
+
+</a>
+
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+  
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="about-title">
+Contact Me
+</h2>
+
+<p class="about-subtitle">
+Want to work together or build a project?
+Send me a message.
+</p>
+
+<form
+class="contact-form"
+action="https://formsubmit.co/dipanmondal.dev@gmail.com"
+method="POST">
+
+<input
+type="hidden"
+name="_captcha"
+value="false">
+
+<input
+type="hidden"
+name="_next"
+value="https://dipanmondal.github.io/">
+
+<input
+type="text"
+name="name"
+placeholder="Your Name"
+autocomplete="name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Your Email"
+autocomplete="email"
+required>
+
+<textarea
+name="message"
+rows="6"
+placeholder="Your Message"
+required></textarea>
+
+<button type="submit">
+Send Message
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 Dipan Mondal • Built with HTML, CSS & JavaScript
+
+</footer> 
+  
+  <script>
+
+/* =========================================================
+TYPING EFFECT
+========================================================= */
+
+const typingText = document.getElementById("typing-text");
+
+const words = [
+  "Frontend Developer",
+  "UI Designer",
+  "Responsive Web Designer",
+  "JavaScript Learner"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+
+function typeEffect() {
+
+  const currentWord = words[wordIndex];
+
+  if (!isDeleting) {
+
+    typingText.textContent =
+      currentWord.substring(0, charIndex++);
+
+    if (charIndex > currentWord.length) {
+
+      isDeleting = true;
+
+      setTimeout(typeEffect, 1200);
+
+      return;
+    }
+
+  } else {
+
+    typingText.textContent =
+      currentWord.substring(0, charIndex--);
+
+    if (charIndex < 0) {
+
+      isDeleting = false;
+
+      wordIndex =
+        (wordIndex + 1) % words.length;
+
+      charIndex = 0;
+    }
+  }
+
+  setTimeout(
+    typeEffect,
+    isDeleting ? 60 : 120
+  );
+}
+
+typeEffect();
+  
+/* =========================================================
+MOBILE MENU
+========================================================= */
+
+const menuBtn =
+  document.getElementById("menu-btn");
+
+const navLinks =
+  document.getElementById("nav-links");
+
+menuBtn.addEventListener("click", () => {
+
+  navLinks.classList.toggle("show");
+
+  const isOpen =
+    navLinks.classList.contains("show");
+
+  menuBtn.setAttribute(
+    "aria-expanded",
+    isOpen
+  );
+});
+
+/* CLOSE MENU ON LINK CLICK */
+
+const navItems =
+  document.querySelectorAll("nav ul li a");
+
+navItems.forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.classList.remove("show");
+
+    menuBtn.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+  });
+});
+
+/* =========================================================
+ACTIVE NAV LINK
+========================================================= */
+
+const sections =
+  document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+
+  let current = "";
+
+  sections.forEach(section => {
+
+    const sectionTop =
+      section.offsetTop - 150;
+
+    if (window.scrollY >= sectionTop) {
+
+      current =
+        section.getAttribute("id");
+    }
+  });
+
+  navItems.forEach(link => {
+
+    link.classList.remove("active");
+
+    if (
+      link.getAttribute("href")
+      .includes(current)
+    ) {
+      link.classList.add("active");
+    }
+  });
+});
+
+/* =========================================================
+SCROLL REVEAL
+========================================================= */
+
+const hiddenElements =
+  document.querySelectorAll(".hidden");
+
+const observer =
+  new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("show");
+      }
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+hiddenElements.forEach(el => {
+  observer.observe(el);
+});
+
+</script>
+  
+</body>
+</html>
